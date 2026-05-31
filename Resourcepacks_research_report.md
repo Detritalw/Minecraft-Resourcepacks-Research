@@ -157,13 +157,505 @@ Wiki 里列出的历史变化说明，资源包系统本身是逐步扩展的，
 
 ---
 
-## 二、资源包逐个研究
+## 二、资源包全目录详解
+
+本部分按 `assets/<命名空间>/` 下的标准目录逐一详解。每个目录均含：功能定位、文件格式要求、游戏处理逻辑、样本包中的真实案例以及常见陷阱。
+
+---
+
+### 2.1 根目录文件
+
+#### `pack.mcmeta`
+
+**功能定位**：资源包的"身份证"和"说明书"。
+
+**格式要求**：JSON 格式，根对象必须包含 `pack` 字段。
+
+```json
+{
+  "pack": {
+    "pack_format": 64,
+    "min_format": 34,
+    "max_format": 64,
+    "description": "示例包",
+    "supported_formats": [34, 64]
+  }
+}
+```
+
+**关键字段**：
+
+| 字段 | 必填 | 作用 |
+|---|---|---|
+| `pack.pack_format` | 是 | 资源包格式主版本号 |
+| `pack.description` | 是 | 资源包描述文本，支持格式化代码 |
+| `pack.min_format` | 否 | 兼容的最低格式版本 |
+| `pack.max_format` | 否 | 兼容的最高格式版本 |
+| `pack.supported_formats` | 否 | 兼容区间，可写数组或对象 |
+| `language.<code>` | 否 | 注册新语言，含 `name`、`region`、`bidirectional` |
+| `overlays` | 否 | 叠加目录定义，用于同一包适配多版本 |
+| `filter` | 否 | 按命名空间和正则过滤低优先级资源 |
+
+**游戏处理逻辑**：
+
+1. 游戏启动时扫描此文件。
+2. `pack_format` 不匹配 → 显示版本错误，包可能被忽略。
+3. 描述支持 `§` 格式化代码。
+4. `language` 注册后需在对应 `lang/` 目录提供同名语言文件。
+5. `overlays` 可使同一包对不同版本提供不同资源。
+
+**样本包中的体现**：
+
+1. `Better-Leaves-9.5/pack.mcmeta`：格式 15，兼容区间 [15, 255]。
+2. `FreshAnimations_v1.10.5/pack.mcmeta`：min_format 84, max_format 999，说明面向极新版本。
+3. `meme.teahouse.team-da0c28/pack.mcmeta`：定义了 `zh_meme` 语言，含语言名称和地区。
+4. `Chat_Reporting_Helper/pack.mcmeta`：使用 `translate` 键做描述，体现国际化风格。
+
+#### `pack.png`
+
+**功能定位**：资源包图标。
+
+**格式要求**：`png` 文件，推荐 128×128 或正方形。
+
+**游戏处理逻辑**：
+
+1. 在资源包列表中渲染。
+2. 缺失时使用默认的 `unknown_pack.png`。
+3. 图标会被分配命名空间 ID 用于导出。
+
+**样本包中的体现**：五个包全部包含此文件。
+
+---
+
+### 2.2 `assets/<命名空间>/textures/` —— 纹理资源
+
+**功能定位**：最核心的资源类型之一，控制方块、物品、实体、GUI、粒子等几乎所有视觉元素的贴图。
+
+**格式要求**：`.png` 文件，推荐 16×16（原版风格）或更高分辨率。
+
+**子目录结构**（原版 `minecraft` 命名空间）：
+
+| 子目录 | 功能 |
+|---|---|
+| `textures/block/` | 方块贴图 |
+| `textures/item/` | 物品贴图 |
+| `textures/entity/` | 实体贴图 |
+| `textures/gui/` | GUI 界面贴图 |
+| `textures/misc/` | 杂项贴图（如附魔闪光） |
+| `textures/particle/` | 粒子贴图 |
+| `textures/font/` | 字体字形贴图 |
+| `textures/map/` | 地图相关贴图 |
+| `textures/painting/` | 画作贴图 |
+| `textures/environment/` | 环境贴图（如云、太阳、月亮） |
+| `textures/models/` | 模型专用贴图 |
+| `textures/mob_effect/` | 状态效果图标 |
+| `textures/trims/` | 盔甲纹饰贴图 |
+
+**游戏处理逻辑**：
+
+1. 游戏通过模型引用贴图路径（如 `minecraft:block/stone`）。
+2. 贴图被烘焙到纹理图集中，避免频繁绑定。
+3. 高层资源包的同路径贴图替换低层。
+4. 元数据文件（`.mcmeta`）可控制贴图动画和插值。
+
+**特殊机制：`.png.mcmeta` 贴图元数据**
+
+可用于定义：
+
+1. 多帧动画。如 `water_still.png.mcmeta`、`lava_flow.png.mcmeta`。
+2. 插值行为。控制帧间是否平滑过渡。
+
+**样本包中的体现**：
+
+1. `MandalasGUI+Dakmode_1.21.6_v2.1`：覆盖大量 `textures/gui/` 和 `textures/item/`。
+2. `FreshAnimations_v1.10.5`：覆盖大量 `textures/entity/`。
+3. `meme.teahouse.team-da0c28`：覆盖 `textures/block/`、`textures/misc/`、`textures/font/`。
+4. `Better-Leaves-9.5`：覆盖 `textures/block/` 中的特定叶子贴图。
+
+---
+
+### 2.3 `assets/<命名空间>/models/` —— 烘焙模型
+
+**功能定位**：定义方块和物品的几何形状、面方向、贴图映射和显示变换。
+
+**格式要求**：JSON 文件，使用 Minecraft 模型规范。
+
+**模型结构元素**：
+
+| 元素 | 作用 |
+|---|---|
+| `parent` | 继承父模型，可覆盖部分字段 |
+| `textures` | 定义模型引用的贴图变量 |
+| `elements` | 定义几何体（立方体面） |
+| `display` | 定义在不同位置（第三人称、第一人称、GUI、地面等）的变换 |
+| `gui_light` | 控制 GUI 中光照方向 |
+
+**游戏处理逻辑**：
+
+1. 方块模型由 `blockstates` 映射选择。
+2. 物品模型由 `items/` 映射选择。
+3. 模型可以嵌套继承（`parent` 链）。
+4. 模型贴图引用使用 `#变量名` 语法。
+
+**样本包中的体现**：
+
+1. `meme.teahouse.team-da0c28/assets/minecraft/models/block/cake.json`：自建完整几何体，引用自定义纹理 `mcwzhmeme:block/two`。
+2. `meme.teahouse.team-da0c28/assets/minecraft/models/block/observer_on.json`：继承 `block/observer` 并替换贴图。
+3. `meme.teahouse.team-da0c28/assets/minecraft/models/item/chicken_spawn_egg.json`：继承 `item/generated`，替换 `layer0`。
+4. `Better-Leaves-9.5`：大量叶子模型变体（`leaves1`~`leaves4`），通过随机 variant 实现视觉多样性。
+
+**常见模式**：
+
+1. 继承原版模型 + 替换贴图：最轻量级的修改。
+2. 完全新建模型：用于添加新形状或自定义物品。
+3. 多层覆盖模型：通过 overlay 模型实现额外渲染层。
+
+---
+
+### 2.4 `assets/<命名空间>/blockstates/` —— 方块状态映射
+
+**功能定位**：将方块的不同状态（如朝向、层数、水量）映射到具体模型。
+
+**格式要求**：JSON 文件，文件名必须与方块注册名一致。
+
+**结构元素**：
+
+| 元素 | 作用 |
+|---|---|
+| `variants` | 按状态属性选择模型 |
+| `multipart` | 按条件组合多个模型层（如栅栏、门） |
+
+**游戏处理逻辑**：
+
+1. 每 tick 或方块更新时重新评估。
+2. `variants` 中的 `""` 空值表示不依赖方块状态。
+3. 带 y/z 旋转的 variant 可增加视觉随机性。
+4. `multipart` 用于需要叠加渲染的方块。
+
+**样本包中的体现**：
+
+1. `Better-Leaves-9.5`：所有 leaf blockstate 使用空 variant + 16 个模型变体（4 个模型 × 4 方向旋转），创造树叶自然随机感。
+2. 示例 `maple_leaves.json`：每个 model 按 0/90/180/270 旋转。
+
+---
+
+### 2.5 `assets/<命名空间>/items/` —— 物品模型映射
+
+**功能定位**：1.21.2+ 新增机制，替代原 `models/item/` 的部分作用，直接决定物品使用的模型。
+
+**格式要求**：JSON 文件。
+
+**游戏处理逻辑**：
+
+1. 游戏优先查 `items/`，再回退到 `models/item/`。
+2. 支持按组件（components）条件切换模型。
+
+**说明**：样本包中暂未使用此目录，属于较新的机制。此目录在 1.21.2+ 由原版游戏主动使用。
+
+---
+
+### 2.6 `assets/<命名空间>/equipment/` —— 装备模型
+
+**功能定位**：定义装备（盔甲、马铠等）的纹理映射，控制各个预设模型层使用哪些纹理。
+
+**格式要求**：JSON 文件。
+
+**游戏处理逻辑**：
+
+1. 用于实体装备渲染层的纹理选择。
+2. 替代了部分旧版硬编码纹理映射。
+
+**说明**：此目录在样本包中出现较少。原版游戏自 1.21.2+ 开始使用。
+
+---
+
+### 2.7 `assets/<命名空间>/lang/` —— 语言文件
+
+**功能定位**：定义翻译文本，将本地化键名映射为实际显示的字符串。
+
+**格式要求**：JSON 文件，以语言代码命名（如 `en_us.json`、`zh_cn.json`）。
+
+```json
+{
+  "block.minecraft.stone": "石头",
+  "item.minecraft.diamond": "钻石"
+}
+```
+
+**游戏处理逻辑**：
+
+1. 加载顺序：上层包覆盖下层包的相同键。
+2. 不必提供完整键集，只覆盖需要的键即可。
+3. 缺失的键会回退到下层包，最后显示键名本身。
+4. 添加新语言需在 `pack.mcmeta` 中注册。
+
+**键排除与替换**：
+
+游戏内置 `deprecated.json` 标记弃用键和重命名键。此文件不可被资源包覆盖。
+
+**样本包中的体现**：
+
+1. `Chat_Reporting_Helper/assets/fo/lang/`：29 个语言文件，全面覆盖聊天举报相关文本。
+2. `meme.teahouse.team-da0c28/assets/minecraft/lang/zh_meme.json`：7734 行，全面改写原版文本为梗化表达。
+
+**注意事项**：
+
+1. `%f`、`%d` 会被自动替换为 `%s`。
+2. `%%` 和 `%s` 是实际起效的格式化符号。
+3. 不支持的格式会产生 `TranslatableFormatException`。
+
+---
+
+### 2.8 `assets/<namespace>/font/` —— 字体定义
+
+**功能定位**：定义自定义字体、字形映射、字体提供者。
+
+**格式要求**：`default.json` 或其他 JSON 文件。
+
+**提供者类型**：
+
+| 类型 | 作用 |
+|---|---|
+| `bitmap` | 位图字体，将 PNG 贴图映射到 Unicode 字符 |
+| `ttf` | TrueType 字体文件 |
+| `space` | 调整字符间距 |
+| `reference` | 引用其他字体定义 |
+| `unihex` | 使用 `.hex` 格式的字形数据 |
+| `legacy_unicode` | 旧版 Unicode 兼容 |
+
+**游戏处理逻辑**：
+
+1. `providers` 数组定义多个字体来源。
+2. 按数组顺序查找字符。
+3. 位图字体可精确控制每个字符的渲染。
+
+**样本包中的体现**：
+
+1. `meme.teahouse.team-da0c28/assets/minecraft/font/default.json`：4705 行的巨大字体定义文件。
+2. 通过 `bitmap` 类型将大量自定义 PNG 字形映射到扩展 Unicode 字符。
+3. 配合 `extb-*`、`extc-supp`、`glyph_sizes.bin` 等资源支持生僻汉字的渲染。
+
+---
+
+### 2.9 `assets/<namespace>/sounds/` + `sounds.json` —— 声音资源
+
+#### `sounds/` 目录
+
+**功能定位**：存放音频文件。
+
+**格式要求**：`.ogg` 格式音频。
+
+#### `sounds.json` 文件
+
+**功能定位**：定义声音事件，将逻辑事件名映射到具体音频文件。
+
+**游戏处理逻辑**：
+
+1. 资源包可覆盖原版 `sounds.json` 或添加新事件。
+2. 同名声音文件替换原版文件。
+3. 支持声音事件分组、随机选择、音调范围等。
+
+**样本包中的体现**：
+
+1. `meme.teahouse.team-da0c28`：替换山羊号角声音（`sounds/item/goat_horn/call0.ogg`~`call7.ogg`）。
+2. 未包含 `sounds.json` 覆盖，说明利用原版声音事件 + 直接文件替换。
+
+---
+
+### 2.10 `assets/<namespace>/particles/` —— 粒子纹理定义
+
+**功能定位**：指定粒子类型可使用的纹理。
+
+**格式要求**：JSON 文件，以粒子类型 ID 命名。
+
+```json
+{
+  "textures": [
+    "minecraft:particle/glitter_7",
+    "minecraft:particle/glitter_6"
+  ]
+}
+```
+
+**限制**：
+
+1. 不能添加新的粒子类型。
+2. 不能修改粒子的生成逻辑、颜色或运动行为。
+3. 只能在原版粒子类型已有的纹列表中增减。
+
+**样本包中的体现**：
+
+1. `FreshAnimations_v1.10.5/assets/minecraft/particles/mycelium.json`：将菌丝粒子纹理指向空白纹理 `fresh_animations/empty`，用于隐藏不需要的粒子视觉效果。
+
+---
+
+### 2.11 `assets/<namespace>/texts/` —— 文本资源
+
+**功能定位**：存放标题屏标语、终末之诗、鸣谢名单等纯文本或结构化文本。
+
+**文件列表**：
+
+| 文件 | 功能 |
+|---|---|
+| `splashes.txt` | 标题屏的闪烁标语，每行一条 |
+| `end.txt` | 终末之诗文本 |
+| `postcredits.txt` | 鸣谢名单后的引言文本 |
+| `credits.json` | 制作者名单，结构化 JSON |
+
+**游戏处理逻辑**：
+
+1. 按资源包顺序，找到第一个对应文件即停止。
+2. 低层包的同名文件被完全忽略。
+3. `PLAYERNAME` 会被替换为当前玩家名称。
+4. 每行超过 256 字符时自动换行。
+5. `splashes.txt` 中哈希码为 125780783 的标语永远不会显示。
+
+**样本包中的体现**：
+
+1. `meme.teahouse.team-da0c28/assets/minecraft/texts/credits.json`：完整的结构化鸣谢文件，包含 Teahouse Studios、Mojang Studios 等多个章节，每个章节下分部门、职位、人员姓名。
+
+---
+
+### 2.12 `assets/<namespace>/shaders/` + `post_effect/` —— 着色器
+
+#### `shaders/` 目录
+
+**功能定位**：核心着色器程序，控制渲染管线。
+
+**格式要求**：GLSL（OpenGL 着色器语言）编写的 `.json` 和 `.glsl` 文件。
+
+#### `post_effect/` 目录
+
+**功能定位**：后处理特效管线（如模糊、色彩校正等）。
+
+**格式要求**：定义渲染链路的 JSON 文件。
+
+**说明**：
+
+1. 样本包中未使用此目录。
+2. 这是资源包系统的高级能力，通常由光影包实现。
+3. 着色器资源包需要有较高的渲染知识。
+
+---
+
+### 2.13 `assets/<namespace>/atlases/` —— 纹理图集
+
+**功能定位**：控制哪些纹理被合并到纹理图集中。
+
+**格式要求**：JSON 文件。
+
+**游戏处理逻辑**：
+
+1. 定义图集的源路径和引用方式。
+2. 影响游戏如何将分散的纹理打包到大纹理中。
+3. 可用于添加或移除图集中的纹理源。
+
+**说明**：
+
+1. 样本包中未显式使用此目录。
+2. 原版游戏在 `assets/minecraft/atlases/` 下有内置定义。
+
+---
+
+### 2.14 特殊文件：`gpu_warnlist.json`
+
+**功能定位**：定义 GPU/渲染器警告规则，当玩家使用不支持的硬件时显示警告。
+
+**格式要求**：
+
+```json
+{
+  "renderer": ["正则表达式"],
+  "version": ["正则表达式"],
+  "vendor": ["正则表达式"]
+}
+```
+
+**游戏处理逻辑**：
+
+1. 启动时检查当前 GPU 渲染器信息。
+2. 匹配任意一条正则表达式即弹出对应警告。
+3. 资源包可覆盖此文件以添加或修改警告。
+
+**说明**：样本包中未使用，属于原版游戏内置机制。
+
+---
+
+### 2.15 特殊文件：`regional_compliancies.json`
+
+**功能定位**：按系统地区定时弹出合规弹窗。
+
+**格式要求**：
+
+```json
+{
+  "CHN": [
+    { "delay": 1440, "period": 60, "title": "...", "message": "..." }
+  ]
+}
+```
+
+**游戏处理逻辑**：
+
+1. 按 ISO 3166-1 三位字母地区代码分组。
+2. `delay` 设置首次弹窗延迟（分钟）。
+3. `period` 设置循环弹窗周期。
+4. `title` 和 `message` 引用本地化键名。
+
+**样本包中的体现**：
+
+1. `meme.teahouse.team-da0c28/assets/minecraft/regional_compliancies.json`：定义了 CHN、USA、KOR、HKG、TWN、JPN、MAC、GBR 共 8 个地区的弹窗规则。
+2. 每个地区：首次弹窗 1440 分钟（24 小时），周期 60 分钟。
+
+---
+
+### 2.16 `assets/<namespace>/waypoint_style/` —— 路径点样式
+
+**功能定位**：定义生物在定位栏上的指示器图标。
+
+**格式要求**：JSON 文件。
+
+**游戏处理逻辑**：
+
+1. 生物拥有路径点样式时，在定位栏上显示对应图标。
+2. 资源包可修改或添加样式。
+
+**说明**：
+
+1. Minecraft 1.21.6（25w17a）新增。
+2. 样本包中未使用，属于较新机制。
+
+---
+
+### 2.17 生态扩展目录（非原版，但常见）
+
+以下目录不属于 Minecraft 原版规范，但被广大资源包使用，尤其是 OptiFine 和 Iris 生态：
+
+| 目录 | 生态 | 功能 |
+|---|---|---|
+| `optifine/cem/` | OptiFine | 自定义实体模型（.jem）与动画（.jpm） |
+| `optifine/cit/` | OptiFine | 自定义物品纹理，按条件匹配替换 |
+| `optifine/ctm/` | OptiFine | 连接纹理，使多块方块显示连续图案 |
+| `optifine/colormap/` | OptiFine | 自定义生物群系颜色映射 |
+| `optifine/labpbr/` | OptiFine | 物理渲染贴图 |
+| `shaders/` (根目录) | Iris/OptiFine | 光影包着色器 |
+
+**样本包中的体现**：
+
+1. `FreshAnimations_v1.10.5`：大规模使用 `optifine/cem/`，87 个 `.jem` 文件 + 87 个 `.jpm` 文件，覆盖几乎所有生物。
+2. `meme.teahouse.team-da0c28`：使用 `optifine/cit/suspicious_stew/`，通过 .properties + .png 实现可疑炖菜效果纹理。
+
+---
+
+## 三、资源包逐个研究
+
+---
 
 ---
 
 ## 2.1 `Better-Leaves-9.5`
 
-### 2.1.1 根目录结构
+### 3.1.1 根目录结构
 
 路径：`Resourcepacks/Better-Leaves-9.5/`
 
@@ -175,7 +667,7 @@ pack.png
 README.md
 ```
 
-### 2.1.2 包定位
+### 3.1.2 包定位
 
 这是一个“树叶优化 / 美化”资源包，目标是让树叶呈现更饱满、更圆润的视觉效果，同时尽量降低性能损耗。
 
@@ -185,7 +677,7 @@ README.md
 2. 预先生成圆润纹理，而不是在渲染阶段伪造圆形。
 3. 尽量通过单纹理方案减少贴图坐标查找和纹理图集开销。
 
-### 2.1.3 关键文件说明
+### 3.1.3 关键文件说明
 
 #### `pack.mcmeta`
 
@@ -237,7 +729,7 @@ README.md
 1. 资源包图标。
 2. 在资源包列表中显示。
 
-### 2.1.4 资源内容结构
+### 3.1.4 资源内容结构
 
 该包的主要内容位于 `assets/`，并且包含多个命名空间，例如：
 
@@ -251,7 +743,7 @@ README.md
 
 这说明它不是纯原版覆盖包，而是面向多个模组树叶方块的兼容美化包。
 
-### 2.1.5 关键目录功能
+### 3.1.5 关键目录功能
 
 #### `assets/<namespace>/blockstates/`
 
@@ -278,7 +770,7 @@ README.md
 
 同样指向 `regions_unexplored:block/larch_leaves1` 到 `larch_leaves4`，说明这个包有一整套对树叶方块的模型重映射体系。
 
-### 2.1.6 结论
+### 3.1.6 结论
 
 `Better-Leaves-9.5` 是一个典型的“模组树叶美化 + 性能优化”资源包。
 
@@ -292,7 +784,7 @@ README.md
 
 ## 2.2 `Chat_Reporting_Helper`
 
-### 2.2.1 根目录结构
+### 3.2.1 根目录结构
 
 路径：`Resourcepacks/Chat_Reporting_Helper/`
 
@@ -302,7 +794,7 @@ pack.mcmeta
 pack.png
 ```
 
-### 2.2.2 包定位
+### 3.2.2 包定位
 
 这是一个面向聊天举报机制说明与提示界面的辅助资源包。
 
@@ -312,7 +804,7 @@ pack.png
 2. 用更直白的文字替换原版提示。
 3. 通过图标增强界面可读性。
 
-### 2.2.3 关键文件说明
+### 3.2.3 关键文件说明
 
 #### `pack.mcmeta`
 
@@ -334,14 +826,14 @@ pack.png
 
 用途：资源包图标。
 
-### 2.2.4 资源内容结构
+### 3.2.4 资源内容结构
 
 该包包含两个关键命名空间：
 
 1. `assets/fo/lang/`
 2. `assets/nochatreports/textures/gui/sprites/safety_state/`
 
-### 2.2.5 关键目录功能
+### 3.2.5 关键目录功能
 
 #### `assets/fo/lang/`
 
@@ -408,7 +900,7 @@ pack.png
 1. 这些贴图用于聊天安全状态按钮和提示图标。
 2. 通过图标让玩家快速判断聊天是否可举报、是否受限、是否来自 Realms 或验证服务器。
 
-### 2.2.6 结论
+### 3.2.6 结论
 
 `Chat_Reporting_Helper` 是一个“UI 文案 + 状态图标”型资源包。
 
@@ -422,7 +914,7 @@ pack.png
 
 ## 2.3 `FreshAnimations_v1.10.5`
 
-### 2.3.1 根目录结构
+### 3.3.1 根目录结构
 
 路径：`Resourcepacks/FreshAnimations_v1.10.5/`
 
@@ -434,7 +926,7 @@ pack.mcmeta
 pack.png
 ```
 
-### 2.3.2 包定位
+### 3.3.2 包定位
 
 这是一个非常典型的“实体动画增强”资源包。
 
@@ -442,7 +934,7 @@ pack.png
 
 从文件结构可以直接看出，它是围绕 `assets/minecraft/optifine/cem/` 构建的。
 
-### 2.3.3 关键文件说明
+### 3.3.3 关键文件说明
 
 #### `pack.mcmeta`
 
@@ -489,7 +981,7 @@ pack.png
 
 作用：资源包图标。
 
-### 2.3.4 资源内容结构
+### 3.3.4 资源内容结构
 
 该包的主要资源集中在：
 
@@ -497,7 +989,7 @@ pack.png
 2. `assets/minecraft/textures/entity/`
 3. `assets/minecraft/particles/`
 
-### 2.3.5 关键目录功能
+### 3.3.5 关键目录功能
 
 #### `assets/minecraft/optifine/cem/`
 
@@ -589,7 +1081,7 @@ pack.png
 1. 让特定粒子引用一个空纹理。
 2. 常用于隐藏不需要的视觉颗粒或占位。
 
-### 2.3.6 结论
+### 3.3.6 结论
 
 `FreshAnimations_v1.10.5` 是一个高复杂度的实体表现增强包。
 
@@ -605,7 +1097,7 @@ pack.png
 
 ## 2.4 `MandalasGUI+Dakmode_1.21.6_v2.1`
 
-### 2.4.1 根目录结构
+### 3.4.1 根目录结构
 
 路径：`Resourcepacks/MandalasGUI+Dakmode_1.21.6_v2.1/`
 
@@ -616,13 +1108,13 @@ pack.mcmeta
 pack.png
 ```
 
-### 2.4.2 包定位
+### 3.4.2 包定位
 
 这是一个 GUI 美化包，并且明显包含 Dark Mode 风格。
 
 从文件命名看，它主要修改游戏界面、菜单、按钮、列表、提示框、容器 GUI 和各种交互图标。
 
-### 2.4.3 关键文件说明
+### 3.4.3 关键文件说明
 
 #### `pack.mcmeta`
 
@@ -658,7 +1150,7 @@ pack.png
 
 作用：资源包图标。
 
-### 2.4.4 资源内容结构
+### 3.4.4 资源内容结构
 
 大部分资源都在：
 
@@ -666,7 +1158,7 @@ pack.png
 2. `assets/minecraft/textures/item/`
 3. `assets/minecraft/textures/particle/`
 
-### 2.4.5 关键目录功能
+### 3.4.5 关键目录功能
 
 #### `assets/minecraft/textures/gui/`
 
@@ -780,7 +1272,7 @@ pack.png
 1. 包不仅修改界面，还对部分粒子和状态视觉做统一风格化。
 2. `goldheart_*` 说明连与状态效果有关的局部视觉也被替换。
 
-### 2.4.6 结论
+### 3.4.6 结论
 
 `MandalasGUI+Dakmode_1.21.6_v2.1` 是一个纯度很高的 GUI/UI 风格化资源包。
 
@@ -794,7 +1286,7 @@ pack.png
 
 ## 2.5 `meme.teahouse.team-da0c28`
 
-### 2.5.1 根目录结构
+### 3.5.1 根目录结构
 
 路径：`Resourcepacks/meme.teahouse.team-da0c28/`
 
@@ -805,7 +1297,7 @@ pack.mcmeta
 pack.png
 ```
 
-### 2.5.2 包定位
+### 3.5.2 包定位
 
 这是一个“梗体中文”资源包，目标明显不是单纯汉化，而是：
 
@@ -815,7 +1307,7 @@ pack.png
 
 它是本次样本中最“综合型”的包之一。
 
-### 2.5.3 关键文件说明
+### 3.5.3 关键文件说明
 
 #### `pack.mcmeta`
 
@@ -849,7 +1341,7 @@ pack.png
 
 作用：资源包图标。
 
-### 2.5.4 资源内容结构
+### 3.5.4 资源内容结构
 
 该包的内容分布非常广：
 
@@ -863,7 +1355,7 @@ pack.png
 8. `assets/minecraft/textures/`
 9. `assets/mcwzhmeme/textures/`
 
-### 2.5.5 关键目录功能
+### 3.5.5 关键目录功能
 
 #### `assets/minecraft/lang/zh_meme.json`
 
@@ -1062,7 +1554,7 @@ pack.png
 1. 这个包使用自定义 namespace 存放专用素材。
 2. 避免与原版资源冲突。
 
-### 2.5.6 结论
+### 3.5.6 结论
 
 `meme.teahouse.team-da0c28` 是一个跨越“语言、字体、模型、声音、合规提示”的综合资源包。
 
@@ -1075,9 +1567,9 @@ pack.png
 
 ---
 
-## 三、横向对比
+## 四、横向对比
 
-### 3.1 类型对比
+### 4.1 类型对比
 
 | 资源包 | 主要方向 | 核心目录 | 典型文件 |
 |---|---|---|---|
@@ -1087,7 +1579,7 @@ pack.png
 | MandalasGUI+Dakmode_1.21.6_v2.1 | GUI / 暗色界面 | `textures/gui`, `textures/item`, `textures/particle` | `assets/minecraft/textures/gui/widgets.png` |
 | meme.teahouse.team-da0c28 | 梗体中文综合包 | `lang`, `font`, `models`, `texts`, `sounds`, `cit` | `assets/minecraft/lang/zh_meme.json` |
 
-### 3.2 结构复杂度对比
+### 4.2 结构复杂度对比
 
 1. `Better-Leaves-9.5`：中等复杂，偏方块/模型映射。
 2. `Chat_Reporting_Helper`：中等复杂，偏语言和 UI 图标。
@@ -1095,7 +1587,7 @@ pack.png
 4. `MandalasGUI+Dakmode_1.21.6_v2.1`：高密度 UI 资源，目录清晰但文件量大。
 5. `meme.teahouse.team-da0c28`：类别最杂，属于综合型内容改造包。
 
-### 3.3 与 Minecraft Wiki 规则的对应关系
+### 4.3 与 Minecraft Wiki 规则的对应关系
 
 1. `pack.mcmeta`：每个包都有，符合资源包标准结构。
 2. `assets/<namespace>/textures`：五个包里都存在或被明显使用。
@@ -1106,7 +1598,7 @@ pack.png
 
 ---
 
-## 四、结论
+## 五、结论
 
 这批资源包的研究价值很高，因为它们分别覆盖了 Minecraft 资源包的几个典型方向：
 
@@ -1124,11 +1616,11 @@ pack.png
 
 ---
 
-## 五、文件级索引附录
+## 六、文件级索引附录
 
 本附录按资源包列出“最关键、最有代表性”的文件与目录功能。它不是逐个穷尽所有文件，而是以研究和定位为目标，保留可以直接说明用途的路径。
 
-### 5.1 `Better-Leaves-9.5` 文件索引
+### 6.1 `Better-Leaves-9.5` 文件索引
 
 #### 根目录
 
@@ -1164,7 +1656,7 @@ pack.png
 | `assets/betterleaves/models/block/leaves_overlay.json` | 叶子覆盖层模型 |
 | `assets/betterleaves/models/block/leaves_legacy.json` | 兼容旧样式的叶子模型 |
 
-### 5.2 `Chat_Reporting_Helper` 文件索引
+### 6.2 `Chat_Reporting_Helper` 文件索引
 
 #### 根目录
 
@@ -1194,7 +1686,7 @@ pack.png
 | `assets/nochatreports/textures/gui/sprites/safety_state/unknown.png` | 未知状态图标 |
 | `assets/nochatreports/textures/gui/sprites/verified_server.png` | 已验证服务器图标 |
 
-### 5.3 `FreshAnimations_v1.10.5` 文件索引
+### 6.3 `FreshAnimations_v1.10.5` 文件索引
 
 #### 根目录
 
@@ -1231,7 +1723,7 @@ pack.png
 | `assets/minecraft/textures/entity/frog/frog_temperate.png` | 温带青蛙贴图 |
 | `assets/minecraft/particles/mycelium.json` | 粒子纹理引用定义 |
 
-### 5.4 `MandalasGUI+Dakmode_1.21.6_v2.1` 文件索引
+### 6.4 `MandalasGUI+Dakmode_1.21.6_v2.1` 文件索引
 
 #### 根目录
 
@@ -1278,7 +1770,7 @@ pack.png
 | `assets/minecraft/textures/item/empty_armor_slot_helmet.png` | 头盔槽位提示图标 |
 | `assets/minecraft/textures/particle/heart.png` | 粒子心形图标 |
 
-### 5.5 `meme.teahouse.team-da0c28` 文件索引
+### 6.5 `meme.teahouse.team-da0c28` 文件索引
 
 #### 根目录
 
@@ -1323,7 +1815,7 @@ pack.png
 
 ---
 
-## 六、附录使用建议
+## 七、附录使用建议
 
 1. 如果你要继续做更细的研究，建议按“文件类型”继续拆：`lang`、`models`、`textures`、`optifine`、`texts`。
 2. 如果你要做兼容性研究，建议下一步统计每个包的 `pack_format` 与资源包版本范围。

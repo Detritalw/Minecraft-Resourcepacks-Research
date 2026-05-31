@@ -1,0 +1,1498 @@
+[
+  {
+    "filename": "AL's Dungeons Boss Bars 1.0.2.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 55,
+      "description": "Minecraft Dungeons-style Boss Bars!"
+    },
+    "resource_types": [
+      "font",
+      "lang",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 173
+  },
+  {
+    "filename": "Ashen_16x.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/ashen",
+      "assets/cursors_extended",
+      "assets/entity_features",
+      "assets/minecraft",
+      "assets/minecraft-cursor",
+      "assets/modmenu",
+      "assets/realms",
+      "overlay_22-43",
+      "overlay_22-43/assets",
+      "overlay_22-46",
+      "overlay_22-46/assets",
+      "overlay_22-54",
+      "overlay_22-54/assets",
+      "overlay_22-83",
+      "overlay_22-83/assets",
+      "pack.mcmeta",
+      "pack.png",
+      "paintings.txt",
+      "readme.txt"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 84,
+      "description": "A 16px, medieval-fantasy take on Minecraft. v1.15.5"
+    },
+    "resource_types": [
+      "blockstates",
+      "equipment",
+      "items",
+      "lang",
+      "models",
+      "optifine",
+      "particles",
+      "realms",
+      "textures"
+    ],
+    "namespaces": [
+      "ashen",
+      "cursors_extended",
+      "entity_features",
+      "minecraft",
+      "minecraft-cursor",
+      "modmenu",
+      "realms"
+    ],
+    "notable_directories": [
+      "overlay_22-43",
+      "overlay_22-43/assets",
+      "overlay_22-46",
+      "overlay_22-46/assets",
+      "overlay_22-54",
+      "overlay_22-54/assets",
+      "overlay_22-83",
+      "overlay_22-83/assets",
+      "paintings.txt",
+      "readme.txt"
+    ],
+    "total_files": 9789
+  },
+  {
+    "filename": "Bare Bones 1.21.11.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "assets/skins",
+      "overlay_1_21_11",
+      "overlay_1_21_11/assets",
+      "overlay_1_21_2",
+      "overlay_1_21_2/assets",
+      "overlay_1_21_4",
+      "overlay_1_21_4/assets",
+      "overlay_1_21_5",
+      "overlay_1_21_5/assets",
+      "overlay_1_21_6",
+      "overlay_1_21_6/assets",
+      "overlay_1_21_9",
+      "overlay_1_21_9/assets",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 34,
+      "description": "Just like the trailers!"
+    },
+    "resource_types": [
+      "blockstates",
+      "equipment",
+      "items",
+      "models",
+      "realms",
+      "texts",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft",
+      "skins"
+    ],
+    "notable_directories": [
+      "overlay_1_21_11",
+      "overlay_1_21_11/assets",
+      "overlay_1_21_2",
+      "overlay_1_21_2/assets",
+      "overlay_1_21_4",
+      "overlay_1_21_4/assets",
+      "overlay_1_21_5",
+      "overlay_1_21_5/assets",
+      "overlay_1_21_6",
+      "overlay_1_21_6/assets",
+      "overlay_1_21_9",
+      "overlay_1_21_9/assets"
+    ],
+    "total_files": 3782
+  },
+  {
+    "filename": "Default HD 128x Demo 1.8.2.5.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "Default HD 128x Demo 1.8.2.5 by thebaum64"
+    },
+    "resource_types": [
+      "models",
+      "optifine",
+      "texts",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 2404
+  },
+  {
+    "filename": "Default-Dark-Mode-1.21.11-2026.4.0.zip",
+    "top_level_structure": [
+      "LICENSE.txt",
+      "README.md",
+      "assets",
+      "assets/adorn",
+      "assets/ae2",
+      "assets/ae2wtlib",
+      "assets/bedrockify",
+      "assets/betteradvancements",
+      "assets/betterend",
+      "assets/biomemakeover",
+      "assets/brewinandchewin",
+      "assets/byg",
+      "assets/capes",
+      "assets/car",
+      "assets/charm",
+      "assets/cloth-config2",
+      "assets/curios",
+      "assets/easy_villagers",
+      "assets/easyanvils",
+      "assets/easymagic",
+      "assets/emi",
+      "assets/enchantinginfuser",
+      "assets/expandeddelight",
+      "assets/expandedstorage",
+      "assets/fabric",
+      "assets/farmersdelight",
+      "assets/farmersrespite",
+      "assets/frame",
+      "assets/galosphere",
+      "assets/inmis",
+      "assets/inmisaddon",
+      "assets/inventorio",
+      "assets/inventoryhud",
+      "assets/inventoryprofilesnext",
+      "assets/inventorysorter",
+      "assets/ironchest",
+      "assets/itemfilters",
+      "assets/jei",
+      "assets/jeresources",
+      "assets/languagereload",
+      "assets/libgui",
+      "assets/lovely_snails",
+      "assets/minecraft",
+      "assets/modmenu",
+      "assets/origins",
+      "assets/owo",
+      "assets/paradise_lost",
+      "assets/piercingpaxels",
+      "assets/polymorph",
+      "assets/roughlyenoughitems",
+      "assets/shulkerboxtooltip",
+      "assets/shulkertooltip",
+      "assets/sophisticatedbackpacks",
+      "assets/sophisticatedcore",
+      "assets/the_bumblezone",
+      "assets/toms_storage",
+      "assets/transmog",
+      "assets/trashslot",
+      "assets/travelersbackpack",
+      "assets/trinkets",
+      "assets/tryashtar.shulker_preview",
+      "assets/twilightforest",
+      "assets/usefulbackpacks",
+      "assets/vinery",
+      "assets/voicechat",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 63,
+      "description": "Welcome to the dark side!\n§8by nebulr • 1.21.11 • 2026.4.0"
+    },
+    "resource_types": [
+      "items",
+      "optifine",
+      "shaders",
+      "textures"
+    ],
+    "namespaces": [
+      "adorn",
+      "ae2",
+      "ae2wtlib",
+      "bedrockify",
+      "betteradvancements",
+      "betterend",
+      "biomemakeover",
+      "brewinandchewin",
+      "byg",
+      "capes",
+      "car",
+      "charm",
+      "cloth-config2",
+      "curios",
+      "easy_villagers",
+      "easyanvils",
+      "easymagic",
+      "emi",
+      "enchantinginfuser",
+      "expandeddelight",
+      "expandedstorage",
+      "fabric",
+      "farmersdelight",
+      "farmersrespite",
+      "frame",
+      "galosphere",
+      "inmis",
+      "inmisaddon",
+      "inventorio",
+      "inventoryhud",
+      "inventoryprofilesnext",
+      "inventorysorter",
+      "ironchest",
+      "itemfilters",
+      "jei",
+      "jeresources",
+      "languagereload",
+      "libgui",
+      "lovely_snails",
+      "minecraft",
+      "modmenu",
+      "origins",
+      "owo",
+      "paradise_lost",
+      "piercingpaxels",
+      "polymorph",
+      "roughlyenoughitems",
+      "shulkerboxtooltip",
+      "shulkertooltip",
+      "sophisticatedbackpacks",
+      "sophisticatedcore",
+      "the_bumblezone",
+      "toms_storage",
+      "transmog",
+      "trashslot",
+      "travelersbackpack",
+      "trinkets",
+      "tryashtar.shulker_preview",
+      "twilightforest",
+      "usefulbackpacks",
+      "vinery",
+      "voicechat"
+    ],
+    "notable_directories": [
+      "LICENSE.txt"
+    ],
+    "total_files": 973
+  },
+  {
+    "filename": "DetailedAnimationsReworked - V1.15 PATCH.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "Detailed Animations Reworked by Cymock"
+    },
+    "resource_types": [],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 10
+  },
+  {
+    "filename": "Dramatic Skys Demo 1.5.3.36.4.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/celestial",
+      "assets/fabricskyboxes",
+      "assets/minecraft",
+      "assets/skybox",
+      "credit.txt",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "Dramatic Skys Demo/Alpha 1.5.3.36.4 by thebaum64"
+    },
+    "resource_types": [
+      "optifine",
+      "texts",
+      "textures"
+    ],
+    "namespaces": [
+      "celestial",
+      "fabricskyboxes",
+      "minecraft",
+      "skybox"
+    ],
+    "notable_directories": [
+      "credit.txt"
+    ],
+    "total_files": 102
+  },
+  {
+    "filename": "Enchantment Outlines.zip",
+    "top_level_structure": [
+      "1.21.5",
+      "1.21.5/assets",
+      "1.21.6",
+      "1.21.6/assets",
+      "1.21.9",
+      "1.21.9/.DS_Store",
+      "1.21.9/assets",
+      "26.1",
+      "26.1/.DS_Store",
+      "26.1/assets",
+      "__MACOSX/._1.21.5",
+      "__MACOSX/._1.21.6",
+      "__MACOSX/._1.21.9",
+      "__MACOSX/._26.1",
+      "__MACOSX/._assets",
+      "__MACOSX/._credits.txt",
+      "__MACOSX/._pack.mcmeta",
+      "__MACOSX/._pack.png",
+      "__MACOSX/._respackopts.json5",
+      "__MACOSX/1.21.5",
+      "__MACOSX/1.21.6",
+      "__MACOSX/1.21.9",
+      "__MACOSX/26.1",
+      "__MACOSX/assets",
+      "assets",
+      "assets/.DS_Store",
+      "assets/minecraft",
+      "credits.txt",
+      "pack.mcmeta",
+      "pack.png",
+      "respackopts.json5"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 46,
+      "description": "§d§lEnchantment Outlines\n§7V1.10.5 | By Tixul"
+    },
+    "resource_types": [
+      "items",
+      "models",
+      "shaders",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "1.21.5",
+      "1.21.5/assets",
+      "1.21.6",
+      "1.21.6/assets",
+      "1.21.9",
+      "1.21.9/.DS_Store",
+      "1.21.9/assets",
+      "26.1",
+      "26.1/.DS_Store",
+      "26.1/assets",
+      "credits.txt",
+      "respackopts.json5"
+    ],
+    "total_files": 1684
+  },
+  {
+    "filename": "Enhanced Audio r7.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§bEnhanced Audio §8| §aRelease 7"
+    },
+    "resource_types": [
+      "sounds"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 746
+  },
+  {
+    "filename": "EvenBetterEnchants_v3_1.21.5+.zip",
+    "top_level_structure": [
+      "README.txt",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 32,
+      "description": "§dby §6Mythitorium\n§7v3 §8- §71.21.5+"
+    },
+    "resource_types": [
+      "items",
+      "models",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 270
+  },
+  {
+    "filename": "FA+All_Extensions-v1.8.1.zip",
+    "top_level_structure": [
+      "21-2/assets",
+      "21-5/assets",
+      "21-6/assets",
+      "FAterms&conditions.txt",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§a■ 1.8.1 : All Extensions§8\n■ By FreshLX"
+    },
+    "resource_types": [
+      "equipment",
+      "font",
+      "optifine",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "21-2/assets",
+      "21-5/assets",
+      "21-6/assets",
+      "FAterms&conditions.txt"
+    ],
+    "total_files": 402
+  },
+  {
+    "filename": "Faithful 32x - 1.21.8.zip",
+    "top_level_structure": [
+      "LICENSE.txt",
+      "assets",
+      "assets/fabric",
+      "assets/forge",
+      "assets/minecraft",
+      "assets/modmenu",
+      "assets/neoforge",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": null,
+      "description": "The go-to 32x resource pack.\n§8December 2025 Release"
+    },
+    "resource_types": [
+      "equipment",
+      "font",
+      "items",
+      "models",
+      "optifine",
+      "realms",
+      "textures"
+    ],
+    "namespaces": [
+      "fabric",
+      "forge",
+      "minecraft",
+      "modmenu",
+      "neoforge"
+    ],
+    "notable_directories": [
+      "LICENSE.txt"
+    ],
+    "total_files": 4566
+  },
+  {
+    "filename": "Fancy Crops v1.3.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/farmersdelight",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": [
+        {
+          "text": "A take on ",
+          "color": "#808080"
+        },
+        {
+          "text": "prettier Minecraft farming",
+          "color": "#a0a0a0"
+        },
+        {
+          "text": " by ",
+          "color": "#808080"
+        },
+        {
+          "text": "Bee",
+          "color": "#beabee"
+        }
+      ]
+    },
+    "resource_types": [
+      "blockstates",
+      "models",
+      "textures"
+    ],
+    "namespaces": [
+      "farmersdelight",
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 139
+  },
+  {
+    "filename": "Fast Better Grass.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": {
+        "translate": "fo.resourcePack.fastbettergrass",
+        "fallback": "OptiFine's Better Grass (fast)§r\n§4Must be the first to work"
+      }
+    },
+    "resource_types": [
+      "blockstates",
+      "models"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 21
+  },
+  {
+    "filename": "Fullbright-UB-1.21.zip",
+    "top_level_structure": [
+      "pack.mcmeta",
+      "pack.png",
+      "shader",
+      "shader/assets",
+      "shader2",
+      "shader2/assets"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 4,
+      "description": "Fullbright Ubiquitous (FUB 5.0)"
+    },
+    "resource_types": [
+      "shaders"
+    ],
+    "namespaces": [],
+    "notable_directories": [
+      "shader",
+      "shader/assets",
+      "shader2",
+      "shader2/assets"
+    ],
+    "total_files": 18
+  },
+  {
+    "filename": "Gentler Weather Sounds 2.2.0.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "credits.txt",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§6Weather sounds you won't mind listening to §fby §2VesMaybeVesper"
+    },
+    "resource_types": [
+      "sounds"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "credits.txt"
+    ],
+    "total_files": 25
+  },
+  {
+    "filename": "Icon Xaero's 1.22.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/xaerominimap",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 16,
+      "description": "§6Kyo98(godkyo98) - §7Adds icons mod to Xaero's Minimap and WorldMap"
+    },
+    "resource_types": [
+      "lang"
+    ],
+    "namespaces": [
+      "xaerominimap"
+    ],
+    "notable_directories": [],
+    "total_files": 10496
+  },
+  {
+    "filename": "Icons v.1.13.3.zip",
+    "top_level_structure": [
+      "1.20.11-26.1",
+      "1.20.11-26.1/assets",
+      "assets",
+      "assets/apothic_enchanting",
+      "assets/barebones_icons",
+      "assets/icons",
+      "assets/minecraft",
+      "assets/simple_icons",
+      "assets/small_icons",
+      "assets/small_simple_icons",
+      "pack.mcmeta",
+      "pack.png",
+      "readme.md",
+      "readme.txt",
+      "respackopts.json5"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": [
+        {
+          "text": " 1",
+          "color": "#BE5AD1"
+        },
+        {
+          "text": ".",
+          "color": "#808080"
+        },
+        {
+          "text": "20",
+          "color": "#BE5AD1"
+        },
+        " - ",
+        {
+          "text": "26",
+          "color": "#BE5AD1"
+        },
+        {
+          "text": ".",
+          "color": "#808080"
+        },
+        {
+          "text": "1",
+          "color": "#BE5AD1"
+        },
+        "\n",
+        {
+          "text": " §6by WeNAN Studios"
+        },
+        {
+          "text": "󎀀§f󹌥"
+        }
+      ]
+    },
+    "resource_types": [
+      "font",
+      "lang",
+      "texts",
+      "textures"
+    ],
+    "namespaces": [
+      "apothic_enchanting",
+      "barebones_icons",
+      "icons",
+      "minecraft",
+      "simple_icons",
+      "small_icons",
+      "small_simple_icons"
+    ],
+    "notable_directories": [
+      "1.20.11-26.1",
+      "1.20.11-26.1/assets",
+      "readme.md",
+      "readme.txt",
+      "respackopts.json5"
+    ],
+    "total_files": 1360
+  },
+  {
+    "filename": "Low Fire.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 64,
+      "description": "§6• Version 1.1.1\n§c• by Oculie"
+    },
+    "resource_types": [
+      "models",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 24
+  },
+  {
+    "filename": "MC_Dungeons_Crit 1.21.7 - 1.21.8.zip",
+    "top_level_structure": [
+      "__MACOSX",
+      "__MACOSX/._pack.mcmeta",
+      "__MACOSX/._pack.png",
+      "__MACOSX/assets",
+      "assets",
+      "assets/.DS_Store",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "__MACOSX/._pack.mcmeta",
+      "error": "'utf-8' codec can't decode byte 0xab in position 227: invalid start byte"
+    },
+    "resource_types": [
+      "sounds"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 35
+  },
+  {
+    "filename": "NewGlowingOres-§6[Border]§r.zip",
+    "top_level_structure": [
+      "LICENSE.txt",
+      "assets",
+      "assets/create",
+      "assets/mekanism",
+      "assets/minecraft",
+      "assets/werewolves",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 34,
+      "description": "§6v2.0-1.21+ §r| by GridExpert"
+    },
+    "resource_types": [
+      "optifine",
+      "textures"
+    ],
+    "namespaces": [
+      "create",
+      "mekanism",
+      "minecraft",
+      "werewolves"
+    ],
+    "notable_directories": [
+      "LICENSE.txt"
+    ],
+    "total_files": 506
+  },
+  {
+    "filename": "NoFog.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "overlay_1",
+      "overlay_1/assets",
+      "overlay_42",
+      "overlay_42/assets",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 1,
+      "description": "Removes Fog!"
+    },
+    "resource_types": [
+      "shaders"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "overlay_1",
+      "overlay_1/assets",
+      "overlay_42",
+      "overlay_42/assets"
+    ],
+    "total_files": 25
+  },
+  {
+    "filename": "ProgrammerArtFix-26.0.zip",
+    "top_level_structure": [
+      "assets/minecraft",
+      "copyright.md",
+      "copyright.txt",
+      "deprecated37/assets",
+      "deprecated43/asssets",
+      "drop1_20/assets",
+      "drop24_3/assets",
+      "drop24_4/assets",
+      "drop25_1/assets",
+      "drop25_2/assets",
+      "drop25_3/assets",
+      "drop25_4/assets",
+      "pack.mcmeta",
+      "pack.png",
+      "patch37/assets",
+      "patch43/assets",
+      "update1_21/assets"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "A patch for Programmer Art"
+    },
+    "resource_types": [
+      "equipment",
+      "items",
+      "models",
+      "optifine",
+      "particles",
+      "realms",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "copyright.md",
+      "copyright.txt",
+      "deprecated37/assets",
+      "deprecated43/asssets",
+      "drop1_20/assets",
+      "drop24_3/assets",
+      "drop24_4/assets",
+      "drop25_1/assets",
+      "drop25_2/assets",
+      "drop25_3/assets",
+      "drop25_4/assets",
+      "patch37/assets",
+      "patch43/assets",
+      "update1_21/assets"
+    ],
+    "total_files": 970
+  },
+  {
+    "filename": "Recolourful Containers 3.1.1 (1.19.4+).zip",
+    "top_level_structure": [
+      "-1.21.2_assets",
+      "-1.21.2_assets/assets",
+      "1.20.2-1.20.4",
+      "1.20.2-1.20.4/assets",
+      "1.20.5-1.20.6",
+      "1.20.5-1.20.6/assets",
+      "1.21.0-1.21.1",
+      "1.21.0-1.21.1/assets",
+      "1.21.2-1.21.5",
+      "1.21.2-1.21.5/assets",
+      "1.21.6-1.21.11",
+      "1.21.6-1.21.11/assets",
+      "26.1",
+      "26.1/assets",
+      "assets",
+      "assets/accessories",
+      "assets/axiom",
+      "assets/backslot",
+      "assets/betterenchanting",
+      "assets/cloth-config2",
+      "assets/detailab",
+      "assets/fabric",
+      "assets/horseman",
+      "assets/itemswapper",
+      "assets/languagereload",
+      "assets/minecraft",
+      "assets/modmenu",
+      "assets/optigui",
+      "assets/realms",
+      "assets/recursiveresources",
+      "assets/sawmill",
+      "assets/trinkets",
+      "assets/watut",
+      "pack.mcmeta",
+      "pack.png",
+      "respackopts.json5"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§7Bring §cc§6o§el§2o§9u§5r §7to GUIs!§r\n§3By Vi_Tul"
+    },
+    "resource_types": [
+      "font",
+      "lang",
+      "optifine",
+      "particles",
+      "realms",
+      "shaders",
+      "textures"
+    ],
+    "namespaces": [
+      "accessories",
+      "axiom",
+      "backslot",
+      "betterenchanting",
+      "cloth-config2",
+      "detailab",
+      "fabric",
+      "horseman",
+      "itemswapper",
+      "languagereload",
+      "minecraft",
+      "modmenu",
+      "optigui",
+      "realms",
+      "recursiveresources",
+      "sawmill",
+      "trinkets",
+      "watut"
+    ],
+    "notable_directories": [
+      "-1.21.2_assets",
+      "-1.21.2_assets/assets",
+      "1.20.2-1.20.4",
+      "1.20.2-1.20.4/assets",
+      "1.20.5-1.20.6",
+      "1.20.5-1.20.6/assets",
+      "1.21.0-1.21.1",
+      "1.21.0-1.21.1/assets",
+      "1.21.2-1.21.5",
+      "1.21.2-1.21.5/assets",
+      "1.21.6-1.21.11",
+      "1.21.6-1.21.11/assets",
+      "26.1",
+      "26.1/assets",
+      "respackopts.json5"
+    ],
+    "total_files": 1946
+  },
+  {
+    "filename": "Roman Numerals for Enchant Icons (gray).zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "Load after Enchant Icons! Gray version."
+    },
+    "resource_types": [
+      "lang"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 142
+  },
+  {
+    "filename": "Simple Grass Flowers v1.9.6.zip",
+    "top_level_structure": [
+      "Cat.png",
+      "Read Me.txt",
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": [
+        {
+          "text": "Grass > Flowery Grass",
+          "color": "#6fe031"
+        },
+        {
+          "text": "\nCreated By: @2DWisp",
+          "color": "dark_aqua"
+        }
+      ]
+    },
+    "resource_types": [
+      "blockstates",
+      "models",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "Cat.png",
+      "Read Me.txt"
+    ],
+    "total_files": 80
+  },
+  {
+    "filename": "SodiumTranslations.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/sodium",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": {
+        "translate": "sodium.resource_pack.unofficial",
+        "fallback": "Unofficial translations for Sodium"
+      }
+    },
+    "resource_types": [
+      "lang"
+    ],
+    "namespaces": [
+      "sodium"
+    ],
+    "notable_directories": [],
+    "total_files": 56
+  },
+  {
+    "filename": "cubic-sun-moon-v1.8.5.zip",
+    "top_level_structure": [
+      "LICENSE.txt",
+      "art",
+      "art/kz.png",
+      "assets",
+      "assets/ad_astra",
+      "assets/astrocraft",
+      "assets/galacticraftcore",
+      "assets/minecraft",
+      "assets/stellarview",
+      "pack.mcmeta",
+      "pack.png",
+      "pack.txt",
+      "terrain",
+      "terrain/moon.png",
+      "terrain/moon_phases.png",
+      "terrain/sun.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§9Cubic Sun & Moon §7by §3JoeFly\n§7v1.8.5 | All Minecraft versions"
+    },
+    "resource_types": [
+      "texts",
+      "textures"
+    ],
+    "namespaces": [
+      "ad_astra",
+      "astrocraft",
+      "galacticraftcore",
+      "minecraft",
+      "stellarview"
+    ],
+    "notable_directories": [
+      "LICENSE.txt",
+      "art",
+      "art/kz.png",
+      "pack.txt",
+      "terrain",
+      "terrain/moon.png",
+      "terrain/moon_phases.png",
+      "terrain/sun.png"
+    ],
+    "total_files": 98
+  },
+  {
+    "filename": "enchant-icons-1.21.7-1.21.8-v1.3.zip",
+    "top_level_structure": [
+      ".gitattributes",
+      "README.md",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 64,
+      "description": "§b §2 §3 §1 §a §d §e §4 §b §1"
+    },
+    "resource_types": [
+      "font",
+      "lang",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 156
+  },
+  {
+    "filename": "golden-days-base-1.21.x-1.15.5.zip",
+    "top_level_structure": [
+      "assets/fabric-resource-loader-v0",
+      "assets/golden_days",
+      "assets/minecraft",
+      "assets/nostalgic_tweaks",
+      "credits.txt",
+      "mod_continuity_option_no_grass_tint/assets",
+      "mod_continuity_option_overlay_ctm/assets",
+      "mod_emf_option_chest_fat_animated/assets",
+      "mod_emf_option_chest_use_cem/assets",
+      "mod_polytone/assets",
+      "old_lightmaps/assets",
+      "option_bamboo_planks_consistent/assets",
+      "option_bamboo_planks_smooth/assets",
+      "option_bricks_modern/assets",
+      "option_bushy_leaves/assets",
+      "option_bushy_leaves_shadowed/assets",
+      "option_cobblestone_hybrid/assets",
+      "option_cobblestone_modern/assets",
+      "option_cuboid_bamboo/assets",
+      "option_disable_flat_items/assets",
+      "option_end_custom/assets",
+      "option_end_modern/assets",
+      "option_fast_grass/assets",
+      "option_flat_candles/assets",
+      "option_flatten_skin_layers/assets",
+      "option_hide_xp_bar/assets",
+      "option_matching_coals/assets",
+      "option_modern_bow_holding/assets",
+      "option_modern_xp_bar/assets",
+      "option_oak_log_tops/assets",
+      "option_picture_perfect/assets",
+      "option_shadowed_leaves/assets",
+      "option_silent_chests/assets",
+      "option_solid_items/assets",
+      "pack.mcmeta",
+      "pack.png",
+      "patch_20_2_neoforge/assets",
+      "patch_20_3_bat_update/assets",
+      "patch_21_11/assets",
+      "patch_21_4_chest_fat/assets",
+      "patch_21_4_item_definitions/assets",
+      "patch_21_6_no_rotation_snap/assets",
+      "patch_21_9/assets",
+      "patch_26_1/assets",
+      "patch_26_2/assets",
+      "shaders_core_21_11/assets",
+      "shaders_core_21_9/assets",
+      "shaders_light_21_9/assets",
+      "shaders_light_26_1/assets",
+      "usage.txt"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§6Golden Days §8- §2Base §7(Beta)\n§8by PoeticRainbow"
+    },
+    "resource_types": [
+      "blockstates",
+      "equipment",
+      "font",
+      "items",
+      "lang",
+      "models",
+      "optifine",
+      "particles",
+      "shaders",
+      "sounds",
+      "texts",
+      "textures"
+    ],
+    "namespaces": [
+      "fabric-resource-loader-v0",
+      "golden_days",
+      "minecraft",
+      "nostalgic_tweaks"
+    ],
+    "notable_directories": [
+      "credits.txt",
+      "mod_continuity_option_no_grass_tint/assets",
+      "mod_continuity_option_overlay_ctm/assets",
+      "mod_emf_option_chest_fat_animated/assets",
+      "mod_emf_option_chest_use_cem/assets",
+      "mod_polytone/assets",
+      "old_lightmaps/assets",
+      "option_bamboo_planks_consistent/assets",
+      "option_bamboo_planks_smooth/assets",
+      "option_bricks_modern/assets",
+      "option_bushy_leaves/assets",
+      "option_bushy_leaves_shadowed/assets",
+      "option_cobblestone_hybrid/assets",
+      "option_cobblestone_modern/assets",
+      "option_cuboid_bamboo/assets",
+      "option_disable_flat_items/assets",
+      "option_end_custom/assets",
+      "option_end_modern/assets",
+      "option_fast_grass/assets",
+      "option_flat_candles/assets",
+      "option_flatten_skin_layers/assets",
+      "option_hide_xp_bar/assets",
+      "option_matching_coals/assets",
+      "option_modern_bow_holding/assets",
+      "option_modern_xp_bar/assets",
+      "option_oak_log_tops/assets",
+      "option_picture_perfect/assets",
+      "option_shadowed_leaves/assets",
+      "option_silent_chests/assets",
+      "option_solid_items/assets",
+      "patch_20_2_neoforge/assets",
+      "patch_20_3_bat_update/assets",
+      "patch_21_11/assets",
+      "patch_21_4_chest_fat/assets",
+      "patch_21_4_item_definitions/assets",
+      "patch_21_6_no_rotation_snap/assets",
+      "patch_21_9/assets",
+      "patch_26_1/assets",
+      "patch_26_2/assets",
+      "shaders_core_21_11/assets",
+      "shaders_core_21_9/assets",
+      "shaders_light_21_9/assets",
+      "shaders_light_26_1/assets",
+      "usage.txt"
+    ],
+    "total_files": 4074
+  },
+  {
+    "filename": "qrafty's-capitalized-font-3.1.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 64,
+      "description": "DISCORD >>> qrafty.net/discord"
+    },
+    "resource_types": [
+      "font",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 9
+  },
+  {
+    "filename": "waystones_1.21.8.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "assets/waystones",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "§6Author:§r §czozozrob"
+    },
+    "resource_types": [
+      "atlases",
+      "blockstates",
+      "lang",
+      "models",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft",
+      "waystones"
+    ],
+    "notable_directories": [],
+    "total_files": 163
+  },
+  {
+    "filename": "§6Immersive§8_§6Interfaces§8.zip",
+    "top_level_structure": [
+      "_1.20.2_shaders",
+      "_1.20.2_shaders/assets",
+      "_1.21.1_shader_fix",
+      "_1.21.1_shader_fix/assets",
+      "_1.21.2-.4_json_fix",
+      "_1.21.2-.4_json_fix/assets",
+      "_1.21.6_shaders",
+      "_1.21.6_shaders/assets",
+      "_26.1_shaders",
+      "_26.1_shaders/assets",
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "Complete GUI overhaul\n§cBeta V0.8.2 §8| By Shrimpsnail"
+    },
+    "resource_types": [
+      "atlases",
+      "font",
+      "lang",
+      "optifine",
+      "shaders",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [
+      "_1.20.2_shaders",
+      "_1.20.2_shaders/assets",
+      "_1.21.1_shader_fix",
+      "_1.21.1_shader_fix/assets",
+      "_1.21.2-.4_json_fix",
+      "_1.21.2-.4_json_fix/assets",
+      "_1.21.6_shaders",
+      "_1.21.6_shaders/assets",
+      "_26.1_shaders",
+      "_26.1_shaders/assets"
+    ],
+    "total_files": 537
+  },
+  {
+    "filename": "§a§lVocal Villagers §r§71.2.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "assets/vocal_villagers",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "43 extra villager sounds!\n                     §f §7- by §aOweh"
+    },
+    "resource_types": [
+      "font",
+      "sounds",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft",
+      "vocal_villagers"
+    ],
+    "notable_directories": [],
+    "total_files": 57
+  },
+  {
+    "filename": "§lTeddy Totems.zip",
+    "top_level_structure": [
+      "assets",
+      "assets/minecraft",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 8,
+      "description": "§gTeddy Totems.\n§7By §bJuniorWMG."
+    },
+    "resource_types": [
+      "lang",
+      "models",
+      "textures"
+    ],
+    "namespaces": [
+      "minecraft"
+    ],
+    "notable_directories": [],
+    "total_files": 16
+  },
+  {
+    "filename": "探险者指南针结构汉化 v3.1.zip",
+    "top_level_structure": [
+      "README.md",
+      "assets",
+      "assets/explorerscompass",
+      "pack.mcmeta",
+      "pack.png"
+    ],
+    "pack_mcmeta": {
+      "file": "pack.mcmeta",
+      "pack_format": 15,
+      "description": "探险者指南针 - 结构补充汉化包\n功能：为探险者指南针模组提供更完整的中文翻译支持\n作者：CLOTLIU"
+    },
+    "resource_types": [
+      "lang"
+    ],
+    "namespaces": [
+      "explorerscompass"
+    ],
+    "notable_directories": [],
+    "total_files": 7
+  }
+]
